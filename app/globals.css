@@ -7,9 +7,8 @@
   The portfolio is a client case file: tabbed folders, a typed letter, a Lighthouse
   report. Zilla Slab for headings, Inter for body. White paper and black ink, like apple.com,
   with a single light grey (#f5f5f7) for layers so folders, bands and cards still read.
-  Ink is #1d1d1f; one grey (#636366, AA on every surface) carries secondary text and labels.
-  One blue accent (#1f3fd1) marks the current link, links, primary buttons and key numerals;
-  the Work bands take soft tints. One theme: no dark mode. Flat fills, no gradients, no shadows at rest.
+  Ink is #1d1d1f; one grey (#636366, AA on both surfaces) carries secondary text and labels.
+  One theme: no dark mode, no accent colour. Flat fills, no gradients, no shadows at rest.
 */
 :root {
   color-scheme: light;
@@ -20,13 +19,8 @@
   --tone-5: #f5f5f7;
   --ink: #1d1d1f;
   --muted: #636366;
-  --accent: #1f3fd1;
+  --accent: #1d1d1f;
   --accent-ink: #ffffff;
-  /* project band tints: sand, blue-grey, mint, sky. Ink and grey text pass AA on all (14:1 / 5.1:1) */
-  --tint-1: #f6ecdf;
-  --tint-2: #e7eef9;
-  --tint-3: #e4f3ea;
-  --tint-4: #e0f0f4;
   --hero: #ffffff;
   --hero-ink: #1d1d1f;
   --field: #ffffff;
@@ -54,7 +48,7 @@
   /* ---------- design tokens ----------
      Semantic names over the palette above. */
   --color-border: #1d1d1f;
-  --color-accent: #1f3fd1;
+  --color-accent: #1d1d1f;
   --color-accent-ink: #ffffff;
   --color-success: #1d1d1f;
   --color-danger: #b3261e;
@@ -230,7 +224,6 @@ body {
 }
 
 .text-link {
-  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;

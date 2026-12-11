@@ -23,8 +23,7 @@ export default function Footer() {
       <p
         aria-hidden="true"
         translate="no"
-        className="display site-container mt-12 select-none whitespace-nowrap text-[clamp(96px,26vw,520px)] leading-[0.82]"
-        style={{ marginBottom: "-0.08em" }}
+        className="display site-container mt-12 select-none whitespace-nowrap pb-[0.2em] text-[clamp(96px,26vw,520px)] leading-[0.82]"
       >
         Vinu Joy
       </p>

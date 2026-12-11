@@ -23,8 +23,8 @@ Upload this file to Claude when you need to edit the portfolio without access to
 |-------|-----------|
 | Framework | Next.js 13.4 (App Router) |
 | Language | TypeScript 5, React 18 |
-| Styling | Tailwind CSS 3.3 (`darkMode: "class"`) |
-| Animations | Framer Motion |
+| Styling | Tailwind CSS 3.3 (single light theme; `darkMode: "class"` is still set but nothing toggles it) |
+| Animations | Framer Motion, Lenis (smooth wheel scroll), CSS scroll-driven animation |
 | Email | Resend + React Email (Server Action) |
 | Deploy | Vercel |
 | Path alias | `@/*` → project root |
@@ -54,17 +54,16 @@ Contact email recipient is hardcoded in `actions/sendEmail.ts` → `to: "vinujoy
 ```
 myPortfolio/
 ├── app/
-│   ├── layout.tsx          # Root layout, Zilla Slab font, SEO metadata, providers
+│   ├── layout.tsx          # Root layout, Zilla Slab + Inter + IBM Plex Mono, SEO metadata, providers
 │   ├── page.tsx            # Home: stacks all sections in order
-│   ├── globals.css         # Design tokens (rose-grey paper tones, light/dark), folder, sheet and coupon shapes
+│   ├── globals.css         # Design tokens (white / ink / one grey), type scale, motion tokens, folder, sheet and coupon shapes
 │   ├── robots.ts           # Next.js 13 robots.txt generation
 │   └── sitemap.ts          # Next.js 13 sitemap.xml generation
 ├── actions/
 │   └── sendEmail.ts        # "use server" — Resend contact form
 ├── components/             # One component per section (+ shared UI)
 ├── context/
-│   ├── active-section-context.tsx   # Nav highlight + scroll-spy
-│   └── theme-context.tsx            # light/dark toggle via "dark" class only
+│   └── active-section-context.tsx   # Nav highlight + scroll-spy
 ├── email/
 │   └── contact-form-email.tsx       # React Email template
 ├── lib/
@@ -82,22 +81,21 @@ myPortfolio/
 
 ## Page layout (app/page.tsx)
 
-Design direction: **"The page is the object"** (taste-skill, seed 371202920). The site is a client case file. One typeface (Zilla Slab), flat rose-grey tones, one green accent used only on the current nav link and the footer button. No gradients, no shadows at rest, no hairlines.
+Design direction: **"The page is the object"** (taste-skill, seed 371202920), now in an Apple-style **white and black** palette. The site is a client case file. White ground, near-black ink (`#1d1d1f`), one light grey (`#f5f5f7`) for layers so folders, bands and cards still read, and one mid grey (`#636366`) for secondary text and labels. No accent colour, no dark mode, no gradients, no shadows at rest, no hairlines. Type is Zilla Slab (headings, weight 500 at display sizes), Inter (body) and IBM Plex Mono (small uppercase labels).
 
 Sections render top-to-bottom:
-1. **Intro** (`#home`) — dark ground, name as `h1`, one sentence, five tabbed folders (About, Work, Results, Experience, Contact) that link to their sections; the front folder holds the CTA
+1. **Intro** (`#home`) — white ground, name as `h1`, one sentence, five tabbed folders (About, Work, Results, Experience, Contact) that link to their sections; the front folder holds the CTA
 2. **About** (`#about`) — a typed letter on a paper sheet with a scalloped edge, plus a tear-off strip with the email
-3. **Work** (`#projects`) — sticky stacked folder bands from `projectsData`; the first holds the live Lighthouse before/after (`before-after.tsx`)
+3. **Work** (`#projects`) — sticky stacked folder bands from `projectsData` (pin on `lg+`, each tab stays readable, the covered band recedes as the next slides over); rounded project images with a sector chip; the first band holds the live Lighthouse before/after (`before-after.tsx`)
 4. **Results** (`#results`) — giant word, bars that open in place from `resultGroups`; hovering a row previews its project screen
 5. **Experience** (`#experience`) — pinned deck of cards that fold into spines, from `experiencesData` (pin only on `lg+`; stacked on phones)
 6. **Skills** (`#skills`) — grouped list from `skillGroups`
 7. **Contact** (`#contact`) — coupon card with notches and a perforation; the form is a coupon to cut out
 
 `app/layout.tsx` wraps all content with:
-- `ThemeContextProvider` → `ActiveSectionContextProvider`
+- `ActiveSectionContextProvider` → `SmoothScroll` (Lenis) → `MotionProvider` (framer-motion `reducedMotion="user"`)
 - Fixed **Header** (hash nav, animated active pill)
 - **Footer**
-- **ThemeSwitch** (fixed bottom-right sun/moon)
 - **Toaster** (react-hot-toast, top-right)
 
 ---
@@ -123,10 +121,9 @@ Sections render top-to-bottom:
 - Shared title: `<SectionHeading>...</SectionHeading>`
 - Border utility class: `borderBlack` (defined in `globals.css`)
 
-### 4. Dark mode
-- Tailwind `dark:` variants; only the `dark` class is toggled on `documentElement`
-- Theme persisted in `localStorage` key `"theme"`
-- System `prefers-color-scheme: dark` detected on first visit
+### 4. Theme
+- One light theme. Dark mode, the theme toggle and `localStorage["theme"]` were removed; the inline script in `app/layout.tsx` only sets the `js` class
+- To change colours, edit the tokens in `:root` in `app/globals.css`. Components should use the tokens, not raw hex values
 
 ### 5. Images
 - Project/intro images: `import x from "@/public/filename.ext"` → pass to `next/image`
@@ -151,7 +148,7 @@ Sections render top-to-bottom:
 | Email template | `email/contact-form-email.tsx` |
 | LinkedIn / social links | `components/contact.tsx`, `components/experience.tsx` |
 | Footer copy | `components/footer.tsx` |
-| Colors / fonts | `app/layout.tsx` (font), `app/globals.css` (`:root` tokens + `html.dark`) |
+| Colors / fonts | `app/layout.tsx` (fonts), `app/globals.css` (`:root` tokens) |
 | Profile photo | `public/passport.jpg` + `components/about.tsx` import |
 
 ---
@@ -205,7 +202,8 @@ export const skillGroups = [{ name, items: "comma separated string" }] as const;
 
 | Package | Purpose |
 |---------|---------|
-| `framer-motion` | Menu transitions and the experience deck scroll progress |
+| `framer-motion` | Menu transitions, case-study reveals and the experience deck scroll progress |
+| `lenis` | Eased wheel scrolling (`components/smooth-scroll.tsx`), imported after hydration, off under reduced motion |
 | `react-intersection-observer` | Scroll-spy |
 | `react-icons` | UI icons |
 | `clsx` | Conditional class names in header |
@@ -217,8 +215,8 @@ export const skillGroups = [{ name, items: "comma separated string" }] as const;
 
 | Component | Role |
 |-----------|------|
-| `header.tsx` | Fixed bar: links left, wordmark centre, links right; turns dark over the hero; green current link |
-| `intro.tsx` | Hero: name, sentence, five tabbed folders, CTA on the front folder |
+| `header.tsx` | Fixed bar: links left, wordmark centre, links right; current link in bold |
+| `intro.tsx` | Hero: name, sentence, five tabbed folders (alternating grey and white), CTA on the front folder |
 | `about.tsx` | Letter on a scalloped sheet and tear-off email strip |
 | `projects.tsx` | Sticky stacked folder bands from `projectsData` |
 | `before-after.tsx` | Live Lighthouse 72 / 95 dial with Before and After buttons |
@@ -226,12 +224,13 @@ export const skillGroups = [{ name, items: "comma separated string" }] as const;
 | `experience.tsx` | Pinned deck of cards that fold into spines (stacked on phones) |
 | `skills.tsx` | Grouped skills from `skillGroups` |
 | `contact.tsx` | Coupon card with the form and toasts |
-| `reveal.tsx` | Scroll entrance; hidden only when `html.js` is set, so content shows without script |
-| `theme-switch.tsx` | Dark / Light toggle (fixed bottom-right) |
+| `reveal.tsx` | Scroll entrance (0.64s, ease-out, 24px); stagger with `step` (60ms per step); hidden only when `html.js` is set, and not hidden at all under reduced motion |
+| `smooth-scroll.tsx` | Lenis wheel smoothing; created only when motion is allowed, follows the OS setting live |
+| `motion-provider.tsx` | One `MotionConfig reducedMotion="user"` for every framer-motion component |
 | `submit-btn.tsx` | Form submit with loading spinner |
-| `footer.tsx` | Back of the object: full-width name, green email button |
+| `footer.tsx` | Back of the object: full-width name, black email button |
 | `structured-data.tsx` | JSON-LD Person and WebSite |
-| `case-study-reveal.tsx` | Entrance wrapper for case-study pages |
+| `case-study-reveal.tsx` | Entrance wrapper for case-study pages (same timing as `Reveal`; `step` prop) |
 
 ---
 
@@ -245,11 +244,15 @@ export const skillGroups = [{ name, items: "comma separated string" }] as const;
 
 ## Styling notes
 
-- **Font**: Zilla Slab only (400, 500, 600), loaded in `app/layout.tsx` as `--font-body`
-- **Tokens**: `--bg`, `--surface`, `--tone-3` to `--tone-5`, `--ink`, `--muted`, `--accent`, `--hero`; redefined under `html.dark`
-- **Type steps**: `--step-small`, `--step-body`, `--step-lead`, `--step-head`. In Tailwind use `text-[length:var(--step-lead)]` (the `length:` hint is required) or the `.text-lead` / `.small` classes
-- **Shapes**: tabs, sheet scallops and coupon notches are `clip-path` / `mask` fills in `globals.css`; separators are space or a tone step, never a line
-- **Radius**: square everywhere (buttons, cards); only the portrait is round
+- **Fonts**: Zilla Slab (`--font-heading`, 400/500/600), Inter (`--font-body`), IBM Plex Mono (`--font-plex-mono`, 400/500, `preload: false`), all in `app/layout.tsx`. `--font-mono` points at Plex Mono
+- **Palette** (`:root`): `--bg` #fff, `--surface` / `--tone-3` / `--tone-5` #f5f5f7, `--tone-4` #fff, `--ink` / `--accent` #1d1d1f, `--muted` #636366. `--muted` passes AA on both white (6.0:1) and grey (5.5:1). Semantic aliases: `--color-bg`, `--color-bg-alt`, `--color-surface`, `--color-ink`, `--color-ink-muted`, `--color-border`, `--on-ink-04/08/16`
+- **Layering**: shapes are separated by alternating white and `#f5f5f7`, so neighbouring layers must differ (project bands and experience cards alternate two tones)
+- **Fluid base**: `html { font-size: var(--size-font) }` = `clamp(15px, 100vw / 90, 20px)`, so every rem scales with the viewport
+- **Type steps**: `--step-small`, `--step-body`, `--step-lead`, `--step-head`. In Tailwind use `text-[length:var(--step-lead)]` (the `length:` hint is required). Classes: `.display` / `.t-display` (500, line-height 0.85, -0.03em), `.section-heading` / `.t-h2`, `.text-lead` / `.t-lead`, `.small`, `.t-label` (mono, uppercase, muted)
+- **Motion tokens**: `--ease-out`, `--ease-in`, `--ease`, `--dur-xs` .15s, `--dur-sm` .24s, `--dur-md` .42s, `--dur-lg` .64s, `--dur-xl` 1.2s, `--stagger` 60ms. Keep every scroll effect under 1.2s. Every motion feature must have a `prefers-reduced-motion` path
+- **Tailwind names**: colours `bg`, `bg-alt`, `surface`, `ink`, `ink-muted`, `accent`, ...; radius `rounded-ds-sm|md|lg|xl|2xl` and `rounded-pill` (prefixed so Tailwind's own `rounded-xl` is untouched); `ease-ds-out`, `duration-ds-md` etc.
+- **Shapes**: tabs, sheet scallops and coupon notches are `clip-path` / `mask` fills in `globals.css`; separators are space or a tone step, never a line; the sticky stack and Work recede live in `.project-band` / `.project-stack` (progressive enhancement via `animation-timeline`)
+- **Radius**: project images 16px (24px from `md`), case-study stat cards 16px, sector chips pill; buttons, tabs and bands stay square; the portrait is round
 - **Focus states**: global `:focus-visible` ring in `globals.css`
 - **Design checks**: `node .claude/skills/design-taste-frontend/scripts/inspect.mjs http://localhost:3000 --out .taste-skill/after2` (needs the dev server running)
 
@@ -290,4 +293,4 @@ public/
 
 ---
 
-*Keep this file updated when architecture or major dependencies change. Last updated: May 2025.*
+*Keep this file updated when architecture or major dependencies change. Last updated: December 2026.*

@@ -93,7 +93,7 @@ export default function Intro() {
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-4 p-6 md:p-8">
                   <Link
                     href="#contact"
-                    className="btn"
+                    className="btn btn-accent"
                     onClick={() => go("Contact")}
                   >
                     Contact me

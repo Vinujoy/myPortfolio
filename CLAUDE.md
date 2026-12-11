@@ -81,7 +81,7 @@ myPortfolio/
 
 ## Page layout (app/page.tsx)
 
-Design direction: **"The page is the object"** (taste-skill, seed 371202920), now in an Apple-style **white and black** palette. The site is a client case file. White ground, near-black ink (`#1d1d1f`), one light grey (`#f5f5f7`) for layers so folders, bands and cards still read, and one mid grey (`#636366`) for secondary text and labels. No accent colour, no dark mode, no gradients, no shadows at rest, no hairlines. Type is Zilla Slab (headings, weight 500 at display sizes), Inter (body) and IBM Plex Mono (small uppercase labels).
+Design direction: **"The page is the object"** (taste-skill, seed 371202920), now in an Apple-style **white and black** palette. The site is a client case file. White ground, near-black ink (`#1d1d1f`), one light grey (`#f5f5f7`) for layers so folders, bands and cards still read, and one mid grey (`#636366`) for secondary text and labels. One blue accent (`#1f3fd1`) marks the current nav link, text links, primary buttons (`.btn-accent`), the focus ring and key numerals; the Work bands take four soft tints. No dark mode, no gradients, no shadows at rest, no hairlines. Type is Zilla Slab (headings, weight 500 at display sizes), Inter (body) and IBM Plex Mono (small uppercase labels).
 
 Sections render top-to-bottom:
 1. **Intro** (`#home`) — white ground, name as `h1`, one sentence, five tabbed folders (About, Work, Results, Experience, Contact) that link to their sections; the front folder holds the CTA
@@ -245,8 +245,8 @@ export const skillGroups = [{ name, items: "comma separated string" }] as const;
 ## Styling notes
 
 - **Fonts**: Zilla Slab (`--font-heading`, 400/500/600), Inter (`--font-body`), IBM Plex Mono (`--font-plex-mono`, 400/500, `preload: false`), all in `app/layout.tsx`. `--font-mono` points at Plex Mono
-- **Palette** (`:root`): `--bg` #fff, `--surface` / `--tone-3` / `--tone-5` #f5f5f7, `--tone-4` #fff, `--ink` / `--accent` #1d1d1f, `--muted` #636366. `--muted` passes AA on both white (6.0:1) and grey (5.5:1). Semantic aliases: `--color-bg`, `--color-bg-alt`, `--color-surface`, `--color-ink`, `--color-ink-muted`, `--color-border`, `--on-ink-04/08/16`
-- **Layering**: shapes are separated by alternating white and `#f5f5f7`, so neighbouring layers must differ (project bands and experience cards alternate two tones)
+- **Palette** (`:root`): `--bg` #fff, `--surface` / `--tone-3` / `--tone-5` #f5f5f7, `--tone-4` #fff, `--ink` #1d1d1f, `--muted` #636366, `--accent` #1f3fd1 (6.7:1 or better on white, grey and every tint; white on accent 7.8:1), `--tint-1..4` (sand, blue-grey, mint, sky) for the Work bands. `--muted` stays at 5.1:1 or better on every surface, `--ink` at 14:1 or better. Semantic aliases: `--color-bg`, `--color-bg-alt`, `--color-surface`, `--color-ink`, `--color-ink-muted`, `--color-border`, `--on-ink-04/08/16`
+- **Layering**: shapes are separated by alternating white and `#f5f5f7` (experience cards, hero folders), and by the four tints on the project bands, so neighbouring layers must differ. Check any new colour against `--ink`, `--muted` and `--accent` for AA
 - **Fluid base**: `html { font-size: var(--size-font) }` = `clamp(15px, 100vw / 90, 20px)`, so every rem scales with the viewport
 - **Type steps**: `--step-small`, `--step-body`, `--step-lead`, `--step-head`. In Tailwind use `text-[length:var(--step-lead)]` (the `length:` hint is required). Classes: `.display` / `.t-display` (500, line-height 0.85, -0.03em), `.section-heading` / `.t-h2`, `.text-lead` / `.t-lead`, `.small`, `.t-label` (mono, uppercase, muted)
 - **Motion tokens**: `--ease-out`, `--ease-in`, `--ease`, `--dur-xs` .15s, `--dur-sm` .24s, `--dur-md` .42s, `--dur-lg` .64s, `--dur-xl` 1.2s, `--stagger` 60ms. Keep every scroll effect under 1.2s. Every motion feature must have a `prefers-reduced-motion` path

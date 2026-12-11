@@ -8,7 +8,7 @@ import { useSectionInView } from "@/lib/hooks";
 import Reveal from "./reveal";
 import BeforeAfter from "./before-after";
 
-const tones = ["var(--bg)", "var(--surface)"] as const;
+const tones = ["var(--tint-1)", "var(--tint-2)", "var(--tint-3)", "var(--tint-4)"] as const;
 
 /** Work is filed as folders: each band piles over the last as the page scrolls. */
 export default function Projects() {
@@ -82,7 +82,7 @@ export default function Projects() {
               </div>
 
               <div className="lg:col-span-4 lg:col-start-9">
-                <p className="display text-[length:var(--step-head)] tabular">
+                <p className="display text-[length:var(--step-head)] tabular text-[var(--accent)]">
                   {project.metric.value}
                 </p>
                 <p className="t-label mt-1">{project.metric.label}</p>

@@ -7,7 +7,7 @@ export default function SubmitBtn() {
   return (
     <button
       type="submit"
-      className="btn min-h-[56px] w-full shrink-0"
+      className="btn btn-accent min-h-[56px] w-full shrink-0"
       disabled={pending}
     >
       {pending ? (

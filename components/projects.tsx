@@ -49,13 +49,14 @@ export default function Projects() {
                 {project.title}
               </h3>
             </div>
-            <p className="absolute right-[var(--margin)] top-0 t-label flex h-[56px] items-center md:h-16">
-              {project.kind}
-            </p>
 
             <div className="site-container grid gap-8 pb-12 lg:grid-cols-12 lg:gap-x-8 lg:pb-16 lg:pt-[104px]">
               <div className="lg:col-span-7">
-                <div className="aspect-[4/3] overflow-hidden bg-[var(--tone-3)] md:aspect-[16/10]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-ds-xl bg-[var(--tone-3)] md:aspect-[16/10] md:rounded-ds-2xl">
+                  {/* mono label chip: sector, top-left of the image */}
+                  <p className="t-label absolute left-3 top-3 z-10 rounded-pill bg-bg px-3 py-1.5 md:left-4 md:top-4">
+                    {project.kind}
+                  </p>
                   <Image
                     src={project.imageUrl}
                     alt={project.alt}

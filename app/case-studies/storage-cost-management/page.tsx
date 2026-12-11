@@ -124,7 +124,7 @@ export default function StorageCostManagementCaseStudyPage() {
               { value: "4 roles", label: "Unified in one workflow platform" },
               { value: "7+ steps", label: "End-to-end workflow standardized" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[var(--border-subtle)] p-5">
+              <div key={stat.label} className="rounded-ds-xl border border-[var(--border-subtle)] p-5">
                 <p className="font-[var(--font-display)] text-3xl font-bold text-[var(--accent)]">
                   {stat.value}
                 </p>

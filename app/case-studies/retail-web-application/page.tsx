@@ -135,7 +135,7 @@ export default function RetailWebApplicationCaseStudyPage() {
               { value: "−25%", label: "Bundle size reduction" },
               { value: "+40%", label: "Page load improvement" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[var(--border-subtle)] p-5">
+              <div key={stat.label} className="rounded-ds-xl border border-[var(--border-subtle)] p-5">
                 <p className="font-[var(--font-display)] text-3xl font-bold text-[var(--accent)]">
                   {stat.value}
                 </p>

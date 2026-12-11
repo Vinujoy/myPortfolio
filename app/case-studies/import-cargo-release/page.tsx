@@ -124,7 +124,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
               { value: "Hourly", label: "Automated release sync" },
               { value: "2 flows", label: "Rail + port unified" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[var(--border-subtle)] p-5">
+              <div key={stat.label} className="rounded-ds-xl border border-[var(--border-subtle)] p-5">
                 <p className="font-[var(--font-display)] text-3xl font-bold text-[var(--accent)]">
                   {stat.value}
                 </p>

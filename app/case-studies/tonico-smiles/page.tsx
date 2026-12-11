@@ -107,7 +107,7 @@ export default function TonicoSmilesCaseStudyPage() {
               { value: "+25%", label: "Average order value" },
               { value: "8 categories", label: "Supported at launch" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[var(--border-subtle)] p-5">
+              <div key={stat.label} className="rounded-ds-xl border border-[var(--border-subtle)] p-5">
                 <p className="font-[var(--font-display)] text-3xl font-bold text-[var(--accent)]">
                   {stat.value}
                 </p>

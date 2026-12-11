@@ -8,6 +8,7 @@ import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
 import ThemeSwitch from "@/components/theme-switch";
 import StructuredData from "@/components/structured-data";
+import SmoothScroll from "@/components/smooth-scroll";
 
 const zilla = Zilla_Slab({
   subsets: ["latin"],
@@ -122,11 +123,13 @@ export default function RootLayout({
         <StructuredData />
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer />
-            <ThemeSwitch />
-            <Toaster position="top-right" />
+            <SmoothScroll>
+              <Header />
+              {children}
+              <Footer />
+              <ThemeSwitch />
+              <Toaster position="top-right" />
+            </SmoothScroll>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>
       </body>

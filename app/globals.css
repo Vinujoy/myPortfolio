@@ -122,6 +122,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Lenis owns the easing while it runs; native smooth scrolling would fight it */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);

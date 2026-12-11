@@ -4,16 +4,17 @@ import React, { useEffect, useRef } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
-  delay?: number;
+  /** stagger position: each step waits 60ms (--stagger) after the one before */
+  step?: number;
   className?: string;
   as?: "div" | "li" | "p" | "h2" | "h3" | "ul";
 };
 
 /**
- * Rises 24px and fades in once, as it enters the viewport. The hidden state only exists
+ * Rises 24px and fades in once (0.64s, ease-out), as it enters the viewport. The hidden state only exists
  * under html.js (set by an inline script), so content is always readable without script.
  */
-export default function Reveal({ children, delay = 0, className, as = "div" }: RevealProps) {
+export default function Reveal({ children, step = 0, className, as = "div" }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const Tag = as as React.ElementType;
 
@@ -41,7 +42,7 @@ export default function Reveal({ children, delay = 0, className, as = "div" }: R
     <Tag
       ref={ref}
       className={className ? `reveal ${className}` : "reveal"}
-      style={{ ["--rd" as string]: `${delay}s` }}
+      style={{ ["--i" as string]: step }}
     >
       {children}
     </Tag>

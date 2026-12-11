@@ -39,7 +39,7 @@ export default function TonicoSmilesCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* The Problem */}
-        <CaseStudyReveal delay={0.03}>
+        <CaseStudyReveal step={1}>
           <p className="studio-kicker mb-3">The Problem</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             No digital ordering channel, high daily churn risk
@@ -54,7 +54,7 @@ export default function TonicoSmilesCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Key Decisions */}
-        <CaseStudyReveal delay={0.05}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Architecture Decisions</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             How I solved it
@@ -87,7 +87,7 @@ export default function TonicoSmilesCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Stack */}
-        <CaseStudyReveal delay={0.07}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Stack</p>
           <div className="flex flex-wrap gap-2">
             {["React", "Redux", "Tailwind CSS", "Firebase Auth", "Razorpay", "Responsive Design", "Lazy Loading"].map(
@@ -99,7 +99,7 @@ export default function TonicoSmilesCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Outcome */}
-        <CaseStudyReveal delay={0.08}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Outcome</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[

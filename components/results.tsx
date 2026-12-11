@@ -19,7 +19,7 @@ export default function Results() {
     <section
       ref={ref}
       id="results"
-      className="section-block site-container scroll-mt-12 bg-[var(--tone-3)]"
+      className="shift-invert section-block site-container scroll-mt-12 bg-[var(--tone-3)]"
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-x-[clamp(48px,6vw,112px)]">
         <div>
@@ -28,14 +28,14 @@ export default function Results() {
               Results
             </Reveal>
           </div>
-          <Reveal delay={0.08} className="mt-8">
+          <Reveal step={1} className="mt-8">
             <p className="max-w-[44ch]">
               Every figure comes from a project I shipped. Point at a row to see
               the screen behind it.
             </p>
           </Reveal>
 
-          <Reveal delay={0.12} className="mt-8 space-y-[6px]">
+          <Reveal step={2} className="mt-8 space-y-[6px]">
             {resultGroups.map((group) => (
               <details
                 key={group.name}

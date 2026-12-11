@@ -67,7 +67,7 @@ export default function RetailWebApplicationCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* The Problem */}
-        <CaseStudyReveal delay={0.03}>
+        <CaseStudyReveal step={1}>
           <p className="studio-kicker mb-3">The Problem</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             One platform, two very different experiences
@@ -82,7 +82,7 @@ export default function RetailWebApplicationCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Key Decisions */}
-        <CaseStudyReveal delay={0.05}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Architecture Decisions</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             How I solved it
@@ -115,7 +115,7 @@ export default function RetailWebApplicationCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Stack */}
-        <CaseStudyReveal delay={0.07}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Stack</p>
           <div className="flex flex-wrap gap-2">
             {["Next.js", "TypeScript", "Redux Toolkit", "SSR", "SSG", "ISR", "Sitecore CMS", "Salesforce APIs", "Yardi APIs", "ForgeRock Auth"].map(
@@ -127,7 +127,7 @@ export default function RetailWebApplicationCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Outcome */}
-        <CaseStudyReveal delay={0.08}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Outcome</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
@@ -146,7 +146,7 @@ export default function RetailWebApplicationCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Product Screens */}
-        <CaseStudyReveal delay={0.1}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Product Screens</p>
           <div className="grid gap-5 md:grid-cols-2">
             {productScreenshots.map((screen) => (

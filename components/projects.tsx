@@ -24,7 +24,7 @@ export default function Projects() {
         <Reveal as="h2" className="section-heading lg:col-span-7">
           Selected work
         </Reveal>
-        <Reveal delay={0.06} className="lg:col-span-4 lg:col-start-9">
+        <Reveal step={1} className="lg:col-span-4 lg:col-start-9">
           <p className="text-lead">
             Four projects from enterprise retail, logistics and e-commerce, each
             with the one number it moved.

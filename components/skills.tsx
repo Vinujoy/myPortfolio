@@ -19,7 +19,7 @@ export default function Skills() {
           <Reveal as="h2" className="section-heading">
             Skills
           </Reveal>
-          <Reveal delay={0.08} className="mt-6 max-w-[34ch]">
+          <Reveal step={1} className="mt-6 max-w-[34ch]">
             <p className="text-lead">
               React and Next.js at the centre, with the tooling that keeps them
               fast and maintainable.
@@ -29,7 +29,7 @@ export default function Skills() {
 
         <dl className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {skillGroups.map((group, index) => (
-            <Reveal key={group.name} delay={index * 0.05}>
+            <Reveal key={group.name} step={index}>
               <dt className="text-lead font-semibold">{group.name}</dt>
               <dd className="mt-2">{group.items}</dd>
             </Reveal>

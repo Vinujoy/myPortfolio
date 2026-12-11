@@ -99,7 +99,7 @@ export default function Contact() {
         </form>
       </Reveal>
 
-      <Reveal delay={0.1} className="mx-auto mt-10 flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-2">
+      <Reveal step={2} className="mx-auto mt-10 flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-2">
         <p>
           Prefer email?{" "}
           <a className="text-link font-semibold" href="mailto:vinujoydev@gmail.com">

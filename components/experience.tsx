@@ -91,7 +91,7 @@ export default function Experience() {
               })}
             </ol>
 
-            <Reveal delay={0.1} className="mt-8 lg:mt-12">
+            <Reveal step={2} className="mt-8 lg:mt-12">
               <p>
                 {count} entries, newest first.{" "}
                 <a

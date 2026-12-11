@@ -40,7 +40,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* The Problem */}
-        <CaseStudyReveal delay={0.03}>
+        <CaseStudyReveal step={1}>
           <p className="studio-kicker mb-3">The Problem</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Manual workflows at logistics scale
@@ -55,7 +55,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Key Decisions */}
-        <CaseStudyReveal delay={0.05}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Architecture Decisions</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             How I solved it
@@ -88,7 +88,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* How the release flow worked */}
-        <CaseStudyReveal delay={0.07}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">How It Worked</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Automated release lifecycle
@@ -104,7 +104,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Stack */}
-        <CaseStudyReveal delay={0.08}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Stack</p>
           <div className="flex flex-wrap gap-2">
             {["React", "TypeScript", "Redux", "Material UI", "MUI Data Grid", "Excel Export", "Debounced Search", "CN Rail API", "CP Rail API"].map(
@@ -116,7 +116,7 @@ export default function ImportCargoReleaseCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Outcome */}
-        <CaseStudyReveal delay={0.09}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Outcome</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[

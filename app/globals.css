@@ -9,7 +9,11 @@
   used only on the current link and one footer button. Flat fills, no gradients,
   no shadows at rest, no hairlines.
 */
-:root {
+/* .shift-invert (the Results section) takes the opposite theme's palette, so the page
+   shifts dark to light, or light to dark, as you reach it. */
+:root,
+html.dark .shift-invert {
+  color-scheme: light;
   --bg: #ebe5e3;
   --surface: #e1dad7;
   --tone-3: #d6cdc9;
@@ -46,13 +50,7 @@
   /* ---------- design tokens (step 1) ----------
      Semantic names over the existing palette. Colours alias the variables above so the
      Light/Dark toggle (html.dark) keeps working. Nothing below changes the look yet. */
-  --color-bg: var(--bg);
-  --color-bg-alt: var(--surface);
-  --color-surface: var(--tone-3);
-  --color-surface-2: var(--tone-4);
   --color-border: var(--tone-4);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--muted);
   /* AA-safe green for text and fills on --color-bg (6.0:1 light). --accent stays as is. */
   --color-accent: #0b6b3a;
   --color-accent-ink: #ffffff;
@@ -83,9 +81,11 @@
   --dur-md: 0.42s;
   --dur-lg: 0.64s;
   --dur-xl: 1.2s;
+  --stagger: 60ms;
 }
 
-html.dark {
+html.dark,
+html:not(.dark) .shift-invert {
   color-scheme: dark;
   --bg: #1d1917;
   --surface: #26211f;
@@ -108,6 +108,27 @@ html.dark {
   --on-ink-04: #ebe5e30a;
   --on-ink-08: #ebe5e314;
   --on-ink-16: #ebe5e329;
+}
+
+/* aliases are declared where they are used, so they resolve against that element's palette */
+:root,
+.shift-invert {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--surface);
+  --color-surface: var(--tone-3);
+  --color-surface-2: var(--tone-4);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--muted);
+}
+
+/* text colour is inherited as a resolved value, so the section has to set its own */
+.shift-invert {
+  color: var(--ink);
+}
+
+/* colour the page is leaving as it enters .shift-invert; resolved at the root, so it is the outer theme's */
+:root {
+  --shift-from: var(--tone-3);
 }
 
 *,
@@ -274,15 +295,20 @@ body {
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 600ms ease var(--rd, 0s), transform 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--rd, 0s);
+  transition:
+    opacity var(--dur-lg) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    transform var(--dur-lg) var(--ease-out) calc(var(--i, 0) * var(--stagger));
 }
 .js .reveal[data-in="true"] {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  /* no hidden state at all: content is simply there */
   .js .reveal {
+    opacity: 1;
     transform: none;
+    transition: none;
   }
 }
 
@@ -298,7 +324,7 @@ body {
   }
 }
 .rise {
-  animation: rise 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: rise var(--dur-lg) var(--ease-out) backwards;
   animation-delay: var(--d, 0ms);
 }
 
@@ -327,6 +353,24 @@ body {
 .folder-tab {
   clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
   -webkit-clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
+}
+
+/* The Results section fades from the colour above it into its own as it enters.
+   Short range (the first 15% of its entry) so the fade is done before its text arrives.
+   Without animation-timeline, or with reduced motion, the change is a plain hard edge. */
+@keyframes shift-bg {
+  from {
+    background-color: var(--shift-from);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shift-invert {
+      animation: shift-bg linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 15%;
+    }
+  }
 }
 
 /* stacked work bands.
@@ -526,7 +570,7 @@ textarea,
 @media (min-width: 1024px) {
   .deck-card {
     width: var(--w);
-    transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: width var(--dur-lg) var(--ease-out);
   }
   .deck-card[data-hidden="true"] {
     visibility: hidden;
@@ -535,6 +579,6 @@ textarea,
     opacity: 0;
   }
   .card-rest {
-    transition: opacity 240ms ease;
+    transition: opacity var(--dur-sm) var(--ease);
   }
 }

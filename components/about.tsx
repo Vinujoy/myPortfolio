@@ -20,7 +20,7 @@ export default function About() {
         A note from Vinu
       </Reveal>
 
-      <Reveal delay={0.08} className="mx-auto mt-10 max-w-[640px] md:mt-14">
+      <Reveal step={1} className="mx-auto mt-10 max-w-[640px] md:mt-14">
         <div className="sheet bg-[var(--field)] px-6 pt-8 md:px-[60px] md:pt-[60px]">
           <Image
             src={portrait}

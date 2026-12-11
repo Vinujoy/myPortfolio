@@ -40,7 +40,7 @@ export default function StorageCostManagementCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* The Problem */}
-        <CaseStudyReveal delay={0.03}>
+        <CaseStudyReveal step={1}>
           <p className="studio-kicker mb-3">The Problem</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             $16M exposed to manual calculation errors
@@ -56,7 +56,7 @@ export default function StorageCostManagementCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Key Decisions */}
-        <CaseStudyReveal delay={0.05}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Architecture Decisions</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             How I solved it
@@ -89,7 +89,7 @@ export default function StorageCostManagementCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Role model */}
-        <CaseStudyReveal delay={0.07}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Role-Based Design</p>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Four roles, one coherent platform
@@ -104,7 +104,7 @@ export default function StorageCostManagementCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Stack */}
-        <CaseStudyReveal delay={0.08}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Stack</p>
           <div className="flex flex-wrap gap-2">
             {["React", "TypeScript", "Redux", "Material UI", "React Hook Form", "MUI Data Grid", "Role-Based Access Control"].map(
@@ -116,7 +116,7 @@ export default function StorageCostManagementCaseStudyPage() {
         </CaseStudyReveal>
 
         {/* Outcome */}
-        <CaseStudyReveal delay={0.09}>
+        <CaseStudyReveal step={2}>
           <p className="studio-kicker mb-3">Outcome</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[

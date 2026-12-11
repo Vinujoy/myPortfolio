@@ -46,7 +46,7 @@ export default function Intro() {
         </h1>
         <p
           className="rise mx-auto mt-6 max-w-[46ch] text-[1.125rem] leading-[1.45] md:mt-7 md:text-[length:var(--step-lead)]"
-          style={{ ["--d" as string]: "90ms" }}
+          style={{ ["--d" as string]: "60ms" }}
         >
           Senior frontend developer building React and Next.js for enterprise
           teams. 7+ years. Lighthouse 72 to 95.
@@ -64,7 +64,7 @@ export default function Intro() {
                 top: `calc(${index} * var(--folder-step))`,
                 background: folder.tone,
                 zIndex: index + 1,
-                ["--d" as string]: `${180 + index * 70}ms`,
+                ["--d" as string]: `${120 + index * 60}ms`,
               }}
             >
               <Link

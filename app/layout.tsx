@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import ThemeSwitch from "@/components/theme-switch";
 import StructuredData from "@/components/structured-data";
 import SmoothScroll from "@/components/smooth-scroll";
+import MotionProvider from "@/components/motion-provider";
 
 const zilla = Zilla_Slab({
   subsets: ["latin"],
@@ -124,11 +125,13 @@ export default function RootLayout({
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
             <SmoothScroll>
-              <Header />
-              {children}
-              <Footer />
-              <ThemeSwitch />
-              <Toaster position="top-right" />
+              <MotionProvider>
+                <Header />
+                {children}
+                <Footer />
+                <ThemeSwitch />
+                <Toaster position="top-right" />
+              </MotionProvider>
             </SmoothScroll>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>

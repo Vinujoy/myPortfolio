@@ -42,6 +42,47 @@
   --text-primary: var(--ink);
   --text-secondary: var(--muted);
   --text-dim: var(--muted);
+
+  /* ---------- design tokens (step 1) ----------
+     Semantic names over the existing palette. Colours alias the variables above so the
+     Light/Dark toggle (html.dark) keeps working. Nothing below changes the look yet. */
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--surface);
+  --color-surface: var(--tone-3);
+  --color-surface-2: var(--tone-4);
+  --color-border: var(--tone-4);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--muted);
+  /* AA-safe green for text and fills on --color-bg (6.0:1 light). --accent stays as is. */
+  --color-accent: #0b6b3a;
+  --color-accent-ink: #ffffff;
+  --color-success: #0b6b3a;
+  --color-danger: #b3261e;
+  /* alpha overlays for layering (ink at 4 / 8 / 16%) */
+  --on-ink-04: #2b26220a;
+  --on-ink-08: #2b262214;
+  --on-ink-16: #2b262229;
+
+  /* fluid base unit: 16px at 1440, floored at 15px. Defined here, applied in step 2. */
+  --size-font: clamp(15px, calc(100vw / 90), 20px);
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease: cubic-bezier(0.36, 0.33, 0, 1);
+  --dur-xs: 0.15s;
+  --dur-sm: 0.24s;
+  --dur-md: 0.42s;
+  --dur-lg: 0.64s;
+  --dur-xl: 1.2s;
 }
 
 html.dark {
@@ -58,6 +99,15 @@ html.dark {
   --hero: #110e0d;
   --hero-ink: #ebe5e3;
   --field: #433a36;
+
+  --color-border: var(--tone-5);
+  --color-accent: #4ec58a;
+  --color-accent-ink: #0b1f15;
+  --color-success: #4ec58a;
+  --color-danger: #f2b8b5;
+  --on-ink-04: #ebe5e30a;
+  --on-ink-08: #ebe5e314;
+  --on-ink-16: #ebe5e329;
 }
 
 *,

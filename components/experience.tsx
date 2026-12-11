@@ -67,9 +67,9 @@ export default function Experience() {
                           <span className="soft">, {item.clientNote}</span>
                         </p>
                         <p className="mt-3 max-w-[52ch]">{item.excerpt}</p>
-                        <p className="small mt-3">{item.stack}</p>
+                        <p className="t-label mt-3">{item.stack}</p>
                         <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 lg:absolute lg:inset-x-8 lg:bottom-7 lg:mt-0">
-                          <p className="tabular font-medium">{item.date}</p>
+                          <p className="t-label tabular">{item.date}</p>
                           {"href" in item ? (
                             <Link href={item.href} className="text-link inline-flex min-h-[44px] items-center font-semibold">
                               {item.hrefLabel}

@@ -1,6 +1,6 @@
 import Header from "@/components/header";
 import "./globals.css";
-import { Zilla_Slab, Inter } from "next/font/google";
+import { Zilla_Slab, Inter, IBM_Plex_Mono } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Footer from "@/components/footer";
 import ThemeContextProvider from "@/context/theme-context";
@@ -23,6 +23,14 @@ const inter = Inter({
   variable: "--font-body",
   display: "swap",
   preload: true,
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  preload: false, // labels sit below the fold; keep it off the LCP path
 });
 
 const BASE_URL = "https://vinu-joy.vercel.app";
@@ -101,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${zilla.variable} ${inter.variable}`}
+      className={`${zilla.variable} ${inter.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -49,7 +49,7 @@ export default function Projects() {
                 {project.title}
               </h3>
             </div>
-            <p className="absolute right-[var(--margin)] top-0 small flex h-[56px] items-center md:h-16">
+            <p className="absolute right-[var(--margin)] top-0 t-label flex h-[56px] items-center md:h-16">
               {project.kind}
             </p>
 
@@ -70,7 +70,7 @@ export default function Projects() {
                 <p className="display text-[length:var(--step-head)] tabular">
                   {project.metric.value}
                 </p>
-                <p className="small mt-1">{project.metric.label}</p>
+                <p className="t-label mt-1">{project.metric.label}</p>
                 <p className="mt-6 max-w-[52ch]">{project.description}</p>
                 <p className="mt-6 max-w-[52ch]">
                   The constraint was {project.constraint}. The answer was{" "}
@@ -81,7 +81,7 @@ export default function Projects() {
                     <BeforeAfter />
                   </div>
                 ) : null}
-                <p className="small mt-6">{project.tags.join(", ")}</p>
+                <p className="t-label mt-6">{project.tags.join(", ")}</p>
                 <Link
                   href={project.caseStudyUrl}
                   className="text-link mt-4 inline-flex min-h-[44px] items-center font-semibold"

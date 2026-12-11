@@ -19,7 +19,7 @@ export default function Results() {
     <section
       ref={ref}
       id="results"
-      className="shift-invert section-block site-container scroll-mt-12 bg-[var(--tone-3)]"
+      className="section-block site-container scroll-mt-12 bg-[var(--tone-3)]"
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-x-[clamp(48px,6vw,112px)]">
         <div>

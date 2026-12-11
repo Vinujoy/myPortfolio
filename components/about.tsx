@@ -21,7 +21,7 @@ export default function About() {
       </Reveal>
 
       <Reveal step={1} className="mx-auto mt-10 max-w-[640px] md:mt-14">
-        <div className="sheet bg-[var(--field)] px-6 pt-8 md:px-[60px] md:pt-[60px]">
+        <div className="sheet bg-[var(--surface)] px-6 pt-8 md:px-[60px] md:pt-[60px]">
           <Image
             src={portrait}
             alt="Portrait of Vinu Joy"

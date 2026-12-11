@@ -5,27 +5,25 @@
 /*
   Direction: "The page is the object" (taste-skill, seed 371202920).
   The portfolio is a client case file: tabbed folders, a typed letter, a Lighthouse
-  report. Zilla Slab for headings, Inter for body. Rose-grey paper tones, one ink, one green accent
-  used only on the current link and one footer button. Flat fills, no gradients,
-  no shadows at rest, no hairlines.
+  report. Zilla Slab for headings, Inter for body. White paper and black ink, like apple.com,
+  with a single light grey (#f5f5f7) for layers so folders, bands and cards still read.
+  Ink is #1d1d1f; one grey (#636366, AA on both surfaces) carries secondary text and labels.
+  One theme: no dark mode, no accent colour. Flat fills, no gradients, no shadows at rest.
 */
-/* .shift-invert (the Results section) takes the opposite theme's palette, so the page
-   shifts dark to light, or light to dark, as you reach it. */
-:root,
-html.dark .shift-invert {
+:root {
   color-scheme: light;
-  --bg: #ebe5e3;
-  --surface: #e1dad7;
-  --tone-3: #d6cdc9;
-  --tone-4: #c9beb9;
-  --tone-5: #bbafa9;
-  --ink: #2b2622;
-  --muted: #4a413d;
-  --accent: #0f7d45;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --tone-3: #f5f5f7;
+  --tone-4: #ffffff;
+  --tone-5: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #636366;
+  --accent: #1d1d1f;
   --accent-ink: #ffffff;
-  --hero: #2b2622;
-  --hero-ink: #ebe5e3;
-  --field: #f6f2f0;
+  --hero: #ffffff;
+  --hero-ink: #1d1d1f;
+  --field: #ffffff;
 
   --step-small: 0.9375rem;
   --step-body: 1.125rem;
@@ -47,19 +45,17 @@ html.dark .shift-invert {
   --text-secondary: var(--muted);
   --text-dim: var(--muted);
 
-  /* ---------- design tokens (step 1) ----------
-     Semantic names over the existing palette. Colours alias the variables above so the
-     Light/Dark toggle (html.dark) keeps working. Nothing below changes the look yet. */
-  --color-border: var(--tone-4);
-  /* AA-safe green for text and fills on --color-bg (6.0:1 light). --accent stays as is. */
-  --color-accent: #0b6b3a;
+  /* ---------- design tokens ----------
+     Semantic names over the palette above. */
+  --color-border: #1d1d1f;
+  --color-accent: #1d1d1f;
   --color-accent-ink: #ffffff;
-  --color-success: #0b6b3a;
+  --color-success: #1d1d1f;
   --color-danger: #b3261e;
   /* alpha overlays for layering (ink at 4 / 8 / 16%) */
-  --on-ink-04: #2b26220a;
-  --on-ink-08: #2b262214;
-  --on-ink-16: #2b262229;
+  --on-ink-04: #1d1d1f0a;
+  --on-ink-08: #1d1d1f14;
+  --on-ink-16: #1d1d1f29;
 
   /* fluid base unit: 16px at 1440, floored at 15px. Defined here, applied in step 2. */
   --size-font: clamp(15px, calc(100vw / 90), 20px);
@@ -84,51 +80,13 @@ html.dark .shift-invert {
   --stagger: 60ms;
 }
 
-html.dark,
-html:not(.dark) .shift-invert {
-  color-scheme: dark;
-  --bg: #1d1917;
-  --surface: #26211f;
-  --tone-3: #2f2926;
-  --tone-4: #3a3330;
-  --tone-5: #463e3a;
-  --ink: #ebe5e3;
-  --muted: #b9aea9;
-  --accent: #4ec58a;
-  --accent-ink: #0b1f15;
-  --hero: #110e0d;
-  --hero-ink: #ebe5e3;
-  --field: #433a36;
-
-  --color-border: var(--tone-5);
-  --color-accent: #4ec58a;
-  --color-accent-ink: #0b1f15;
-  --color-success: #4ec58a;
-  --color-danger: #f2b8b5;
-  --on-ink-04: #ebe5e30a;
-  --on-ink-08: #ebe5e314;
-  --on-ink-16: #ebe5e329;
-}
-
-/* aliases are declared where they are used, so they resolve against that element's palette */
-:root,
-.shift-invert {
+:root {
   --color-bg: var(--bg);
   --color-bg-alt: var(--surface);
   --color-surface: var(--tone-3);
   --color-surface-2: var(--tone-4);
   --color-ink: var(--ink);
   --color-ink-muted: var(--muted);
-}
-
-/* text colour is inherited as a resolved value, so the section has to set its own */
-.shift-invert {
-  color: var(--ink);
-}
-
-/* colour the page is leaving as it enters .shift-invert; resolved at the root, so it is the outer theme's */
-:root {
-  --shift-from: var(--tone-3);
 }
 
 *,
@@ -187,7 +145,7 @@ body {
 .t-display {
   text-wrap: balance;
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.85;
   letter-spacing: -0.03em;
 }
@@ -197,7 +155,7 @@ body {
   text-wrap: balance;
   font-family: var(--font-heading), Georgia, serif;
   font-size: var(--step-head);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.9;
   letter-spacing: -0.03em;
 }
@@ -355,24 +313,6 @@ body {
   -webkit-clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
 }
 
-/* The Results section fades from the colour above it into its own as it enters.
-   Short range (the first 15% of its entry) so the fade is done before its text arrives.
-   Without animation-timeline, or with reduced motion, the change is a plain hard edge. */
-@keyframes shift-bg {
-  from {
-    background-color: var(--shift-from);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .shift-invert {
-      animation: shift-bg linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 15%;
-    }
-  }
-}
-
 /* stacked work bands.
    Each band pins below the header with its tab clear of it, then one tab-height lower than
    the band before, so every earlier tab stays fully readable like a folder index. Pins on
@@ -475,7 +415,7 @@ body {
 .case-study-heading {
   color: var(--ink);
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.05;
 }

@@ -3,10 +3,8 @@ import "./globals.css";
 import { Zilla_Slab, Inter, IBM_Plex_Mono } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Footer from "@/components/footer";
-import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
-import ThemeSwitch from "@/components/theme-switch";
 import StructuredData from "@/components/structured-data";
 import SmoothScroll from "@/components/smooth-scroll";
 import MotionProvider from "@/components/motion-provider";
@@ -39,10 +37,7 @@ const BASE_URL = "https://vinu-joy.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ebe5e3" },
-    { media: "(prefers-color-scheme: dark)", color: "#1d1917" },
-  ],
+  themeColor: "#ffffff",
   title: {
     default: "Vinu Joy | Senior Frontend Developer & Architect",
     template: "%s | Vinu Joy",
@@ -101,7 +96,7 @@ export const metadata: Metadata = {
   // verification: { google: "YOUR_SEARCH_CONSOLE_TOKEN" },
 };
 
-const themeScript = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`;
+const themeScript = `document.documentElement.classList.add("js");`;
 
 export default function RootLayout({
   children,
@@ -122,19 +117,16 @@ export default function RootLayout({
           Skip to main content
         </a>
         <StructuredData />
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <SmoothScroll>
-              <MotionProvider>
-                <Header />
-                {children}
-                <Footer />
-                <ThemeSwitch />
-                <Toaster position="top-right" />
-              </MotionProvider>
-            </SmoothScroll>
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+        <ActiveSectionContextProvider>
+          <SmoothScroll>
+            <MotionProvider>
+              <Header />
+              {children}
+              <Footer />
+              <Toaster position="top-right" />
+            </MotionProvider>
+          </SmoothScroll>
+        </ActiveSectionContextProvider>
       </body>
     </html>
   );

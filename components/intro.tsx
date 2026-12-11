@@ -18,7 +18,7 @@ const folders: {
   { name: "Contact", label: "Contact", hash: "#contact", tone: "var(--tone-5)", left: "80%", mobileLeft: "66%" },
   { name: "Experience", label: "Experience", hash: "#experience", tone: "var(--tone-4)", left: "60%", mobileLeft: "34%" },
   { name: "Results", label: "Results", hash: "#results", tone: "var(--tone-3)", left: "40%", mobileLeft: "2%" },
-  { name: "Work", label: "Work", hash: "#projects", tone: "var(--surface)", left: "20%", mobileLeft: "66%" },
+  { name: "Work", label: "Work", hash: "#projects", tone: "var(--bg)", left: "20%", mobileLeft: "66%" },
   { name: "About", label: "About", hash: "#about", tone: "var(--bg)", left: "0%", mobileLeft: "34%" },
 ];
 

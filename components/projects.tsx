@@ -8,7 +8,7 @@ import { useSectionInView } from "@/lib/hooks";
 import Reveal from "./reveal";
 import BeforeAfter from "./before-after";
 
-const tones = ["var(--tone-3)", "var(--tone-4)", "var(--tone-5)"] as const;
+const tones = ["var(--bg)", "var(--surface)"] as const;
 
 /** Work is filed as folders: each band piles over the last as the page scrolls. */
 export default function Projects() {
@@ -68,7 +68,7 @@ export default function Projects() {
               <div className="lg:col-span-7">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-ds-xl bg-[var(--tone-3)] md:aspect-[16/10] md:rounded-ds-2xl">
                   {/* mono label chip: sector, top-left of the image */}
-                  <p className="t-label absolute left-3 top-3 z-10 rounded-pill bg-bg px-3 py-1.5 md:left-4 md:top-4">
+                  <p className="t-label absolute left-3 top-3 z-10 rounded-pill bg-bg px-3 py-1.5 shadow-[0_0_0_1px_var(--on-ink-16)] md:left-4 md:top-4">
                     {project.kind}
                   </p>
                   <Image

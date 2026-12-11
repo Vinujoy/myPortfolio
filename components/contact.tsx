@@ -29,7 +29,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={ref}
-      className="section-block site-container scroll-mt-12 bg-[var(--tone-5)]"
+      className="section-block site-container scroll-mt-12 bg-[var(--bg)]"
     >
       <Reveal
         className="coupon mx-auto max-w-[1240px] bg-[var(--tone-3)] [--cut:236px] lg:grid lg:grid-cols-[46%_54%]"
@@ -45,7 +45,7 @@ export default function Contact() {
         </div>
 
         <form
-          className="flex flex-col gap-[10px] border-t-[5px] border-dotted border-[var(--tone-5)] p-6 lg:border-l-[5px] lg:border-t-0 lg:p-12"
+          className="flex flex-col gap-[10px] border-t-[5px] border-dotted border-[var(--ink)] p-6 lg:border-l-[5px] lg:border-t-0 lg:p-12"
           action={async (formData) => {
             const { error } = await sendEmail(formData);
 

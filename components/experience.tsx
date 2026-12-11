@@ -7,7 +7,7 @@ import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import Reveal from "./reveal";
 
-const tones = ["var(--bg)", "var(--surface)", "var(--tone-3)"] as const;
+const tones = ["var(--surface)", "var(--bg)"] as const;
 const count = experiencesData.length;
 
 /** Cards that fold into spines: each step slides the next job in and squeezes the earlier ones. */
@@ -29,7 +29,7 @@ export default function Experience() {
     <section
       id="experience"
       ref={ref}
-      className="scroll-mt-0 bg-[var(--tone-4)]"
+      className="scroll-mt-0 bg-[var(--bg)]"
     >
       <div ref={wrapRef} className="lg:h-[210svh]">
         <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:pt-16">

@@ -329,7 +329,46 @@ body {
   -webkit-clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
 }
 
-/* stacked work bands */
+/* stacked work bands.
+   Each band pins below the header with its tab clear of it, then one tab-height lower than
+   the band before, so every earlier tab stays fully readable like a folder index. Pins on
+   lg+ only (see lg:sticky in projects.tsx). */
+.project-band {
+  --header-h: 64px;
+  --tab-h: 44px;
+  --stack-step: var(--tab-h);
+}
+@media (min-width: 1024px) {
+  .project-band {
+    top: calc(var(--header-h) + var(--tab-h) + var(--i, 0) * var(--stack-step));
+  }
+}
+
+/* As the next band slides over, the one it covers recedes a little. Scroll-driven, no JS;
+   browsers without animation-timeline just skip it. */
+@keyframes band-recede {
+  to {
+    transform: scale(0.965);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .project-stack {
+      timeline-scope: var(--tl-scope);
+    }
+    .project-band {
+      view-timeline-name: var(--vt);
+      view-timeline-axis: block;
+    }
+    .project-band[data-has-next] {
+      transform-origin: 50% 0;
+      animation: band-recede linear both;
+      animation-timeline: var(--vt-next);
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
 .band-tab {
   clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);
   -webkit-clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);

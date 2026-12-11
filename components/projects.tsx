@@ -32,16 +32,30 @@ export default function Projects() {
         </Reveal>
       </div>
 
-      <ol className="mt-24 md:mt-28" aria-label="Projects">
+      <ol
+        className="project-stack mt-24 md:mt-28"
+        aria-label="Projects"
+        style={
+          {
+            // lets each band read the next band's scroll timeline (see .project-band in globals.css)
+            "--tl-scope": projectsData.map((_, i) => `--band-${i}`).join(", "),
+          } as React.CSSProperties
+        }
+      >
         {projectsData.map((project, index) => (
           <li
             key={project.title}
-            className="relative pt-[56px] lg:sticky lg:min-h-[80svh] lg:pt-0"
-            style={{
-              background: tones[index % tones.length],
-              top: `calc(${index} * 64px)`,
-              zIndex: index + 1,
-            }}
+            className="project-band relative pt-[56px] lg:sticky lg:min-h-[80svh] lg:pt-0"
+            data-has-next={index < projectsData.length - 1 ? "true" : undefined}
+            style={
+              {
+                background: tones[index % tones.length],
+                zIndex: index + 1,
+                "--i": index,
+                "--vt": `--band-${index}`,
+                "--vt-next": `--band-${index + 1}`,
+              } as React.CSSProperties
+            }
           >
             {/* the tab that rises from the band's top-left edge */}
             <div className="band-tab absolute bottom-full left-[var(--margin)] flex h-[40px] items-center bg-[inherit] px-8 md:h-[44px] md:px-12" style={{ background: tones[index % tones.length] }}>
